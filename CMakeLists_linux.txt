@@ -1,0 +1,42 @@
+
+find_package(OpenCV REQUIRED)
+find_package(Eigen3 REQUIRED)
+find_package(Ceres REQUIRED)
+
+include_directories(
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${OpenCV_INCLUDE_DIRS}
+    ${EIGEN3_INCLUDE_DIR}
+    ${CERES_INCLUDE_DIRS}
+)
+
+add_executable(demo_oa_lidar_calib 
+    ${CMAKE_CURRENT_SOURCE_DIR}/scripts/demo_avoid_lidar_calib.cpp)
+
+target_link_libraries(demo_oa_lidar_calib
+    ${OpenCV_LIBRARIES}
+    ceres
+    m
+    stdc++
+    ${CMAKE_CURRENT_SOURCE_DIR}/lib/lib_oa_lidar_calibr.so
+)
+
+add_executable(demo_laser_lidar_calib 
+    ${CMAKE_CURRENT_SOURCE_DIR}/scripts/demo_laser_lidar_calib.cpp)
+
+target_link_libraries(demo_laser_lidar_calib
+    ${OpenCV_LIBRARIES}
+    ceres
+    m
+    stdc++
+    ${CMAKE_CURRENT_SOURCE_DIR}/lib/lib_laser_lidar_calibr.so
+)
+
+add_executable(demo_coordinate_transfer
+    ${CMAKE_CURRENT_SOURCE_DIR}/scripts/demo_coordinate_transfer.cpp)
+
+target_link_libraries(demo_coordinate_transfer
+    ${OpenCV_LIBRARIES}
+    stdc++
+    m
+)

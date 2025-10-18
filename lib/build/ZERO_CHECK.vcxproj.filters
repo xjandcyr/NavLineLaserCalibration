@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\Administrator\Desktop\文档\扫地机整机外参标定资料\demo_lidar_calib_HC\lib\build\CMakeFiles\6255801a13b809a963c55af746042aac\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{AA157CE5-49CB-3A6B-BF49-23369180295A}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

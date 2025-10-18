@@ -1,0 +1,5 @@
+[2025-05-21 11:39:43.412] [HCCalib] [info] Open file ./data/data_navi.csv successfully!
+[2025-05-21 11:39:43.423] [HCCalib] [info] Reading csv file over!
+[2025-05-21 11:39:43.423] [HCCalib] [info] laser calib version: v1.5
+[2025-05-21 11:39:43.425] [HCCalib] [info] HC LidarCalib WARNING! The result exceed empirical values. [rmse, x, y, yaw]=[1.0230, 165.1929, -31.4091, 6.9951].
+[2025-05-21 11:39:43.425] [HCCalib] [info] laser calib done.

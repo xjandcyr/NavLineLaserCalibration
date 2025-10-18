@@ -1,0 +1,45 @@
+SET(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS "TRUE")
+
+# 设置库文件的搜索路径
+link_directories(${PROJECT_SOURCE_DIR}/lib)
+
+find_package(spdlog CONFIG REQUIRED)
+
+# 添加avoid_calib库
+ADD_LIBRARY(avoid_calib SHARED ${PROJECT_SOURCE_DIR}/include/calib_sdk.cpp)
+TARGET_LINK_LIBRARIES(avoid_calib 
+                      libs_calib
+                      spdlog::spdlog_header_only
+)
+TARGET_INCLUDE_DIRECTORIES(avoid_calib PRIVATE
+                           ${PROJECT_SOURCE_DIR}/include
+                           ${PROJECT_SOURCE_DIR}/calibration/src/scan
+                           ${PROJECT_SOURCE_DIR}/calibration/src
+)
+
+
+# 避障测试脚本
+ADD_EXECUTABLE(demo_avoid_lidar_calib ${CMAKE_CURRENT_SOURCE_DIR}/scripts/demo_avoid_lidar_calib.cpp)
+TARGET_LINK_LIBRARIES(demo_avoid_lidar_calib 
+                      avoid_calib
+                      libs_calib
+                      spdlog::spdlog_header_only
+)
+TARGET_INCLUDE_DIRECTORIES(demo_avoid_lidar_calib PRIVATE
+                           ${PROJECT_SOURCE_DIR}/include
+                           ${PROJECT_SOURCE_DIR}/calibration/src/scan
+                           ${PROJECT_SOURCE_DIR}/calibration/src
+)
+
+# 导航测试脚本
+ADD_EXECUTABLE(demo_laser_lidar_calib ${CMAKE_CURRENT_SOURCE_DIR}/scripts/demo_laser_lidar_calib.cpp)
+TARGET_LINK_LIBRARIES(demo_laser_lidar_calib 
+                      avoid_calib
+                      libs_calib
+                      spdlog::spdlog_header_only
+)
+TARGET_INCLUDE_DIRECTORIES(demo_laser_lidar_calib PRIVATE
+                           ${PROJECT_SOURCE_DIR}/include
+                           ${PROJECT_SOURCE_DIR}/calibration/src/scan
+                           ${PROJECT_SOURCE_DIR}/calibration/src
+)

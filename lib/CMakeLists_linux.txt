@@ -1,0 +1,36 @@
+set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/../)
+
+find_package(OpenCV REQUIRED)
+include_directories(${OpenCV_INCLUDE_DIRS})
+
+# 寻找 Ceres
+find_package(Ceres REQUIRED)
+include_directories(${CERES_INCLUDE_DIRS})
+
+# 寻找 Spdlog
+find_package(spdlog CONFIG REQUIRED)
+
+include_directories(../calibration/src ../calibration/src/scan)
+
+
+
+# 指定源文件
+set(SOURCE_FILES_A ../calibration/src/laser_calibr.cpp)
+
+# 生成共享库
+add_library(_laser_lidar_calibr SHARED ${SOURCE_FILES_A})
+
+# 链接库
+target_link_libraries(_laser_lidar_calibr ${CERES_LIBRARIES} spdlog::spdlog_header_only)
+
+
+
+# 指定源文件
+set(SOURCE_FILES_B ../calibration/src/oa_calibr.cpp)
+
+# 生成共享库
+add_library(_oa_lidar_calibr SHARED ${SOURCE_FILES_B})
+
+# 链接库
+target_link_libraries(_oa_lidar_calibr ${OpenCV_LIBS} ${CERES_LIBRARIES} spdlog::spdlog_header_only)

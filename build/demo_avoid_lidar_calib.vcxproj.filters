@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="C:\Users\Administrator\Desktop\文档\扫地机整机外参标定资料\demo_lidar_calib_HC\scripts\demo_avoid_lidar_calib.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\Administrator\Desktop\文档\扫地机整机外参标定资料\demo_lidar_calib_HC\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{3B963B9F-E9FE-3A6B-9802-07093FE16FE2}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
